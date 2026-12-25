@@ -1,0 +1,78 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav";
+import PageHero from "@/components/PageHero.astro";
+import Footer from "@/components/Footer.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import WorkCard from "@/components/WorkCard.astro";
+import { workThumbnail, categoryLabel } from "@/lib/work";
+import { ui } from "@/lib/site";
+import work from "@/data/work.json";
+import { cn } from "@/lib/utils";
+
+// Filter chips: every category used, with its project count.
+const counts = new Map<string, number>();
+work.forEach((w) => w.categories.forEach((c) => counts.set(c, (counts.get(c) ?? 0) + 1)));
+const filters = [["All projects", work.length], ...[...counts].sort((a, b) => b[1] - a[1])] as [string, number][];
+---
+
+<Layout title="Website, App & Software Projects | Finitree" description="Explore websites, mobile apps, and custom software designed and built by Finitree, a digital product studio based in Bali.">
+  <Nav client:load light />
+  <main class="bg-paper text-ink">
+    <PageHero
+      eyebrow="Our work"
+      title="Projects built to be used every day."
+      intro="Explore the websites, mobile apps, and custom systems we've designed and built with our clients."
+    />
+
+    <section class={cn(ui.container, "pt-8 pb-24 md:py-32")}>
+      <!-- Chips: horizontal scroll, sticky under the 80px navbar on mobile; wrap on desktop -->
+      <div class="sticky top-20 z-40 -mx-6 bg-paper/90 py-3 backdrop-blur md:static md:mx-0 md:flex md:flex-wrap md:items-center md:justify-between md:gap-6 md:bg-transparent md:py-0 md:backdrop-blur-none">
+        <div class="flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:flex-wrap md:overflow-visible md:px-0" role="group" aria-label="Filter projects">
+          {filters.map(([name, n], i) => (
+            <button
+              type="button"
+              data-filter={i === 0 ? "" : name}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class="group h-11 shrink-0 rounded-full border border-ink/15 px-5 text-[16px] font-medium whitespace-nowrap transition-colors hover:bg-white aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
+            >
+              {categoryLabel(name)} <span class="ml-1 text-graphite group-aria-pressed:text-white/70">{n}</span>
+            </button>
+          ))}
+        </div>
+        <p class={cn(ui.label, "hidden md:block")}><span data-count-out>{work.length}</span> projects</p>
+      </div>
+
+      <div id="work-grid" class="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 md:gap-y-20">
+        {work.map((w) => (
+          <div data-cats={w.categories.join("|")}>
+            <WorkCard slug={w.slug} title={w.title} categories={w.categories} summary={w.summary} image={workThumbnail(w.slug)} aspect="md:aspect-square" />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <CtaBand title="Have a project like these in mind?" />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const items = document.querySelectorAll<HTMLElement>("#work-grid > [data-cats]");
+  const counts = document.querySelectorAll("[data-count-out]");
+  const apply = (f: string) => {
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.filter === f)));
+    let n = 0;
+    items.forEach((el) => {
+      const show = !f || el.dataset.cats!.split("|").includes(f);
+      el.hidden = !show;
+      if (show) n++;
+    });
+    counts.forEach((c) => (c.textContent = String(n)));
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    apply(b.dataset.filter!);
+    b.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+  }));
+</script>

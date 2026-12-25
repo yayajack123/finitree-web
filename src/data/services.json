@@ -1,0 +1,169 @@
+[
+  {
+    "slug": "ui-ux-design",
+    "name": "Visual Design",
+    "title": "UI/UX Design",
+    "tagline": "Design clear, consistent interfaces for websites and apps, supported by a visual system your team can build on.",
+    "intro": "Finitree designs websites and mobile app interfaces from our studio in Bali. We help teams turn product requirements into clear user flows, responsive…",
+    "help": "We design the screens and interactions people need to complete their tasks, then document the components your developers can reuse. The scope can cover a new product or a redesign of an existing website or app.",
+    "bullets": [
+      "UI / UX Design",
+      "Design System",
+      "Responsive Website",
+      "Graphic Design"
+    ],
+    "relatedWork": [
+      "ibu-consulting",
+      "lovree-invitation",
+      "kenak-medika-hospital"
+    ],
+    "items": [
+      {
+        "name": "UI / UX Design",
+        "desc": "Research-led interfaces that make websites and apps easy to understand and use.",
+        "includes": "User flows, wireframes, high-fidelity screens and clickable prototypes."
+      },
+      {
+        "name": "Design System",
+        "desc": "A shared library of components and rules, so every new screen stays consistent.",
+        "includes": "Typography, colour, spacing tokens, components and usage guidelines."
+      },
+      {
+        "name": "Responsive Website",
+        "desc": "Layouts designed for phone, tablet and desktop from the start, not squeezed in later.",
+        "includes": "Breakpoint designs, content hierarchy and mobile-first navigation."
+      },
+      {
+        "name": "Graphic Design",
+        "desc": "Visual assets that keep your brand recognisable across digital and print.",
+        "includes": "Brand assets, social templates, presentations and marketing materials."
+      }
+    ]
+  },
+  {
+    "slug": "web-development",
+    "name": "Website Development",
+    "title": "Website Development",
+    "tagline": "Build a website that helps customers find your business, understand what you offer, and get in touch.",
+    "intro": "Finitree builds responsive websites for businesses from our studio in Bali. We handle frontend and backend development and can support your site after launch.",
+    "help": "We build around what visitors need to find or do, from exploring services to making an enquiry. The scope can include content management, search visibility, and ongoing maintenance.",
+    "bullets": [
+      "Frontend Development",
+      "Backend Development",
+      "Website Maintenance",
+      "SEO Optimization"
+    ],
+    "relatedWork": [
+      "kenak-medika-hospital",
+      "ibu-consulting",
+      "desa-ngis-digital-village"
+    ],
+    "items": [
+      {
+        "name": "Frontend Development",
+        "desc": "Fast, accessible pages built from your designs and tested across browsers and devices.",
+        "includes": "Responsive builds, interactions, performance tuning and accessibility checks."
+      },
+      {
+        "name": "Backend Development",
+        "desc": "The server side that powers your site: content, forms, data and integrations.",
+        "includes": "CMS setup, APIs, databases, authentication and third-party integrations."
+      },
+      {
+        "name": "Website Maintenance",
+        "desc": "We keep your site secure, updated and running after launch.",
+        "includes": "Updates, backups, uptime monitoring, bug fixes and content changes."
+      },
+      {
+        "name": "SEO Optimization",
+        "desc": "Technical foundations that help customers find your business in search.",
+        "includes": "Site structure, metadata, page speed, sitemaps and search console setup."
+      }
+    ]
+  },
+  {
+    "slug": "mobile-app-development",
+    "name": "Mobile Development",
+    "title": "Mobile App Development",
+    "tagline": "Design and build apps for iOS and Android, with ongoing support as your product grows.",
+    "intro": "Finitree designs and develops mobile apps for iOS and Android from our Bali studio. We work with startups and businesses on new apps and improvements to…",
+    "help": "We plan the features around the tasks people will use the app for. Depending on the project, the work can cover interface design, development for iOS and Android, or ongoing maintenance after launch.",
+    "bullets": [
+      "Mobile App Development",
+      "iOS Development",
+      "Android Development",
+      "Mobile App Maintenance",
+      "Cross-Platform Friendly"
+    ],
+    "relatedWork": [
+      "kios-go"
+    ],
+    "items": [
+      {
+        "name": "Mobile App Development",
+        "desc": "Apps planned and built around your users, from first prototype to store release.",
+        "includes": "Product scoping, UI, development, testing and App Store / Play Store release."
+      },
+      {
+        "name": "iOS Development",
+        "desc": "Native iPhone and iPad apps that follow Apple's platform conventions.",
+        "includes": "Swift development, device testing and App Store submission."
+      },
+      {
+        "name": "Android Development",
+        "desc": "Android apps that run well across the wide range of devices your users carry.",
+        "includes": "Kotlin development, device coverage testing and Play Store submission."
+      },
+      {
+        "name": "Mobile App Maintenance",
+        "desc": "Ongoing updates so your app keeps working as operating systems change.",
+        "includes": "OS compatibility updates, bug fixes, monitoring and feature releases."
+      },
+      {
+        "name": "Cross-Platform Friendly",
+        "desc": "One codebase for iOS and Android when speed and budget matter most.",
+        "includes": "Flutter or React Native builds with shared logic and native-feeling UI."
+      }
+    ]
+  },
+  {
+    "slug": "custom-software-development",
+    "name": "Custom Software Development",
+    "title": "Custom Software Development",
+    "tagline": "Build web applications that connect the people, records, and processes your team uses every day.",
+    "intro": "Finitree builds custom web applications for businesses from our studio in Bali. We design and develop internal tools for work such as purchasing, inventory,…",
+    "help": "We map how work moves between teams and build the screens, permissions, and reports each role needs. That can mean connecting purchase orders to stock and billing, or routing orders from a restaurant POS to the kitchen and bar.",
+    "bullets": [
+      "Internal Web Applications",
+      "Workflow Automation",
+      "Role-Based Access",
+      "Operational Reporting"
+    ],
+    "relatedWork": [
+      "kdm-kkm-indonesia-power",
+      "aroma-resto-restaurant-operations-system"
+    ],
+    "items": [
+      {
+        "name": "Internal Web Applications",
+        "desc": "Browser-based tools shaped around how your team already works.",
+        "includes": "ERP, inventory, procurement, billing and project management modules."
+      },
+      {
+        "name": "Workflow Automation",
+        "desc": "Repetitive manual steps replaced with reliable, automated processes.",
+        "includes": "Approval flows, notifications, scheduled jobs and data syncing."
+      },
+      {
+        "name": "Role-Based Access",
+        "desc": "Each person sees and does only what their role allows.",
+        "includes": "User roles, permissions, audit trails and secure sign-in."
+      },
+      {
+        "name": "Operational Reporting",
+        "desc": "Dashboards and reports that turn daily records into decisions.",
+        "includes": "Live dashboards, exportable reports and executive summaries."
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { SplitText } from "gsap/SplitText";
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Homepage-only effects. Shared section motion lives in SiteMotion (Layout).
+  const ease = "power3.out";
+
+  gsap.matchMedia().add(
+    { motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 768px)" },
+    (ctx) => {
+      const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
+      if (!motion) return;
+
+      // Hero intro: headline lines rise through a mask, then the rest follows.
+      const heroTitle = document.querySelector("[data-hero-split]");
+      // Wait for the intro loader (if any) to hand off before playing.
+      const intro = gsap.timeline({ defaults: { ease, duration: 1 }, paused: !!document.getElementById("loader") });
+      document.addEventListener("loader:reveal", () => intro.play(), { once: true });
+      if (heroTitle) {
+        const split = SplitText.create(heroTitle, { type: "lines", mask: "lines" });
+        // Masks clip descenders (g, y) at tight leading; pad them without shifting layout.
+        gsap.set(split.masks, { paddingBottom: "0.15em", marginBottom: "-0.15em" });
+        intro.from(split.lines, { yPercent: 100, stagger: 0.1 });
+      }
+      intro.from("[data-hero-in]", { y: 24, autoAlpha: 0, stagger: 0.12, duration: 0.8 }, "-=0.6");
+
+      // Hero panel grows to full-bleed on scroll (clip-path vars, compositor only).
+      gsap.to("#hero-panel", {
+        "--inset": "0px",
+        "--round": "0px",
+        ease: "power1.out",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "+=600", scrub: 1.2 },
+      });
+
+      // Hero content drifts up and fades as the hero leaves.
+      if (desktop) {
+        gsap.to("[data-hero-content]", {
+          y: -80,
+          autoAlpha: 0.2,
+          ease: "none",
+          scrollTrigger: { trigger: "#hero", start: "center top", end: "bottom top", scrub: true },
+        });
+      }
+
+      // About: words ink in from ash as you scroll (desktop), fade-up on mobile.
+      const reveal = document.querySelector<HTMLElement>("[data-reveal]");
+      if (!reveal) return;
+      if (desktop) {
+        const words = SplitText.create(reveal, { type: "words" }).words;
+        gsap.fromTo(words, { color: "#c9c8c8" }, {
+          color: "#131314",
+          stagger: 0.1,
+          ease: "none",
+          scrollTrigger: { trigger: reveal, start: "top 80%", end: "bottom 45%", scrub: true },
+        });
+      } else {
+        gsap.from(reveal, { y: 24, autoAlpha: 0, duration: 0.8, ease, scrollTrigger: { trigger: reveal, start: "top 85%", once: true } });
+      }
+    },
+  );
+</script>

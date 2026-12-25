@@ -1,0 +1,721 @@
+[
+  {
+    "slug": "ibu-consulting",
+    "title": "IBU Consulting",
+    "summary": "A bilingual website that helps business owners explore IBU Consulting’s advisory services and request a consultation.",
+    "categories": [
+      "Website Development",
+      "Web Design"
+    ],
+    "link": "https://ibu-consulting.com/",
+    "cover": "/images/work/ibu-consulting/cover.webp",
+    "gallery": [
+      "/images/work/ibu-consulting/01.webp",
+      "/images/work/ibu-consulting/02.webp",
+      "/images/work/ibu-consulting/03.webp"
+    ],
+    "overview": [
+      "IBU Consulting is a Bali-based advisory practice covering tax, accounting, legal matters, business management, and licensing. Its website brings those services together in Indonesian and English so visitors can explore the practice, read tax-rate updates and articles, and find a direct route to consultation.",
+      "The service pages explain each practice in plain language, while the contact options are easy to find on desktop and mobile. The gallery presents screenshots from the live website in browser, phone, and tablet frames."
+    ],
+    "challenge": "Present several advisory practices in two languages while making it easy for visitors to find the right service and contact the firm.",
+    "services": [
+      "Website Development",
+      "Responsive Web Design"
+    ],
+    "industries": [
+      "Tax & Accounting",
+      "Business Advisory"
+    ],
+    "whatWeDid": [
+      "Indonesian and English navigation",
+      "Service pages, tax-rate information, and consultation flow"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/ibu-consulting/cover-sm.webp"
+  },
+  {
+    "slug": "kenak-medika-hospital",
+    "title": "Kenak Medika Hospital",
+    "summary": "A clean, modern, and user-centric website design for Kenak Medika a healthcare provider focused on delivering clear service offerings and an accessible patient experience.",
+    "categories": [
+      "Web Design",
+      "Website Development"
+    ],
+    "link": "https://www.kenakmedika.com/en",
+    "cover": "/images/work/kenak-medika-hospital/cover.webp",
+    "gallery": [
+      "/images/work/kenak-medika-hospital/01.webp",
+      "/images/work/kenak-medika-hospital/02.webp",
+      "/images/work/kenak-medika-hospital/03.webp"
+    ],
+    "overview": [
+      "A clean, modern, and user-centric website design for Kenak Medika a healthcare provider focused on delivering clear service offerings and an accessible patient experience. We partnered with Kenak Medika to create a responsive and intuitive website that reflects their professionalism and commitment to patient care. The design prioritizes clarity, ease of navigation, and accessibility across devices."
+    ],
+    "challenge": "How we make a seamless & professional website for Kenak Medika Hospital",
+    "services": [
+      "Web Design",
+      "Web Development"
+    ],
+    "industries": [
+      "Health"
+    ],
+    "whatWeDid": [
+      "Web Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/kenak-medika-hospital/cover-sm.webp"
+  },
+  {
+    "slug": "shyne-clinic",
+    "title": "Shyne Beauty Clinic",
+    "summary": "Comprehensive web app system for beauty clinic",
+    "categories": [
+      "System Development"
+    ],
+    "link": null,
+    "cover": "/images/work/shyne-clinic/cover.webp",
+    "gallery": [
+      "/images/work/shyne-clinic/01.webp",
+      "/images/work/shyne-clinic/02.webp"
+    ],
+    "overview": [
+      "Comprehensive web app system for beauty clinic based in Bali, Indonesia"
+    ],
+    "challenge": "How we build comprehensive and safe system for beauty clinic",
+    "services": [
+      "System Development"
+    ],
+    "industries": [
+      "Beauty",
+      "Health"
+    ],
+    "whatWeDid": [
+      "System Development"
+    ],
+    "relatedServices": [
+      "custom-software-development"
+    ],
+    "thumb": "/images/work/shyne-clinic/cover-sm.webp"
+  },
+  {
+    "slug": "kdm-kkm-indonesia-power",
+    "title": "KDM KKM Indonesia Power",
+    "summary": "An internal platform for the KDM and KKM cooperatives within Indonesia Power’s Bali operations, covering procurement, inventory, billing, and finance.",
+    "categories": [
+      "System Development"
+    ],
+    "link": null,
+    "cover": "/images/work/kdm-kkm-indonesia-power/cover.webp",
+    "gallery": [
+      "/images/work/kdm-kkm-indonesia-power/01.webp",
+      "/images/work/kdm-kkm-indonesia-power/02.webp",
+      "/images/work/kdm-kkm-indonesia-power/03.webp",
+      "/images/work/kdm-kkm-indonesia-power/04.webp"
+    ],
+    "overview": [
+      "KDM KKM Indonesia Power is an internal operations platform for the KDM and KKM cooperatives within Indonesia Power’s Bali operations. The platform connects day-to-day purchasing, stock handling, billing, and accounting in a workspace that supports each cooperative’s own processes."
+    ],
+    "challenge": "Connect purchasing, inventory, client billing, and accounting while supporting the different workflows of KDM and KKM.",
+    "services": [
+      "Custom Software Development"
+    ],
+    "industries": [
+      "Cooperatives"
+    ],
+    "whatWeDid": [
+      "Purchasing and Inventory Workflows",
+      "Contract Billing and Sales Orders",
+      "Accounting and Financial Reporting"
+    ],
+    "relatedServices": [
+      "custom-software-development"
+    ],
+    "thumb": "/images/work/kdm-kkm-indonesia-power/cover-sm.webp"
+  },
+  {
+    "slug": "aroma-resto-restaurant-operations-system",
+    "title": "Aroma Resto — Restaurant Operations System",
+    "summary": "A custom operations system for a seafood restaurant in Kedonganan, Bali, connecting POS, table service, kitchen and bar queues, and back-office reporting.",
+    "categories": [
+      "System Development"
+    ],
+    "link": null,
+    "cover": "/images/work/aroma-resto-restaurant-operations-system/cover.webp",
+    "gallery": [
+      "/images/work/aroma-resto-restaurant-operations-system/01.webp",
+      "/images/work/aroma-resto-restaurant-operations-system/02.webp",
+      "/images/work/aroma-resto-restaurant-operations-system/03.webp",
+      "/images/work/aroma-resto-restaurant-operations-system/04.webp",
+      "/images/work/aroma-resto-restaurant-operations-system/05.webp"
+    ],
+    "overview": [
+      "Aroma Resto is a seafood restaurant in Kedonganan, Bali. We built a restaurant operations system that connects the front of house, kitchen, bar, and back office so staff can follow an order from the table through preparation and payment."
+    ],
+    "challenge": "Keep table orders, preparation status, and payment in sync across the dining room, kitchen, and bar.",
+    "services": [
+      "Custom Software Development"
+    ],
+    "industries": [
+      "Food & Beverage"
+    ],
+    "whatWeDid": [
+      "Point of Sale and Table Service",
+      "Kitchen and Bar Display",
+      "Back-Office Management and Reporting"
+    ],
+    "relatedServices": [
+      "custom-software-development"
+    ],
+    "thumb": "/images/work/aroma-resto-restaurant-operations-system/cover-sm.webp"
+  },
+  {
+    "slug": "desa-ngis-digital-village",
+    "title": "Desa Ngis Digital Village",
+    "summary": "A comprehensive company profile design and web-based administrative system for Desa Ngis, created to modernize village governance and improve service delivery across key public administration functions.",
+    "categories": [
+      "Website Development",
+      "Web Design",
+      "System Development"
+    ],
+    "link": "https://desangis.id/",
+    "cover": "/images/work/desa-ngis-digital-village/cover.webp",
+    "gallery": [
+      "/images/work/desa-ngis-digital-village/01.webp",
+      "/images/work/desa-ngis-digital-village/02.webp",
+      "/images/work/desa-ngis-digital-village/03.webp",
+      "/images/work/desa-ngis-digital-village/04.webp"
+    ],
+    "overview": [
+      "We worked with the Desa Ngis local government to design an engaging visual identity and develop a fully functional web system that supports essential village administration operations. The project includes both UI/UX design and full stack web system development to streamline village services and improve operational efficiency."
+    ],
+    "challenge": "How can a traditional village administration system be transformed into an intuitive, scalable, and trusted digital platform that supports complex public services while remaining accessible to users with varying levels of digital literacy",
+    "services": [
+      "Web Design"
+    ],
+    "industries": [
+      "Goverment"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Web Development",
+      "System Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development",
+      "custom-software-development"
+    ],
+    "thumb": "/images/work/desa-ngis-digital-village/cover-sm.webp"
+  },
+  {
+    "slug": "kopkar-karya-makmur",
+    "title": "Kopkar \"Karya Makmur\"",
+    "summary": "A comprehensive web-based system designed for Koperasi Karya Makmur in Denpasar, Bali",
+    "categories": [
+      "System Development"
+    ],
+    "link": null,
+    "cover": "/images/work/kopkar-karya-makmur/cover.webp",
+    "gallery": [
+      "/images/work/kopkar-karya-makmur/01.webp",
+      "/images/work/kopkar-karya-makmur/02.webp",
+      "/images/work/kopkar-karya-makmur/03.webp",
+      "/images/work/kopkar-karya-makmur/04.webp",
+      "/images/work/kopkar-karya-makmur/05.webp"
+    ],
+    "overview": [
+      "The Koperasi Karya Makmur Web-Based Management System was developed to meet the specific needs of a cooperative located in Denpasar, Bali. This custom-built system offers a seamless solution for managing various aspects of the cooperative's operations. Key features include robust financial data management, which ensures accurate tracking of all financial activities, along with an efficient system for handling store transactions."
+    ],
+    "challenge": "Create & Develop a system can afford all complex transaction and flow on Koperasi Karya Makmur",
+    "services": [
+      "System Development"
+    ],
+    "industries": [
+      "Finance",
+      "Social"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "System Development"
+    ],
+    "relatedServices": [
+      "custom-software-development"
+    ],
+    "thumb": "/images/work/kopkar-karya-makmur/cover-sm.webp"
+  },
+  {
+    "slug": "chao-pos-system",
+    "title": "Chao POS System",
+    "summary": "We help Chao transaction more easier and fast using new Point of Sales system",
+    "categories": [
+      "UI / UX Design",
+      "System Development"
+    ],
+    "link": null,
+    "cover": "/images/work/chao-pos-system/cover.webp",
+    "gallery": [
+      "/images/work/chao-pos-system/01.webp",
+      "/images/work/chao-pos-system/02.webp",
+      "/images/work/chao-pos-system/03.webp",
+      "/images/work/chao-pos-system/04.webp",
+      "/images/work/chao-pos-system/05.webp"
+    ],
+    "overview": [
+      "Chao POS is a tailored Point of Sales system designed to enhance the ordering and transaction process at Chao Cafe, a modern eatery located in Bali. The system focuses on speed, usability, and clear visual hierarchy, enabling staff to process orders faster and more accurately. This internal tool was designed with a clean, intuitive interface to handle a large menu variety while optimizing daily operations."
+    ],
+    "challenge": "Designing a fast, intuitive, and easy-to-use POS system that helps Chao Cafe staff handle complex menu items and transactions efficiently on a tablet device",
+    "services": [
+      "System Development"
+    ],
+    "industries": [
+      "Restaurant",
+      "Accomodation"
+    ],
+    "whatWeDid": [
+      "UI UX Design",
+      "System Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "custom-software-development"
+    ],
+    "thumb": "/images/work/chao-pos-system/cover-sm.webp"
+  },
+  {
+    "slug": "wr-tour-travel",
+    "title": "WR Tour & Travel",
+    "summary": "We help WR Tour & Travel service grow their accommodation service using digital appearance",
+    "categories": [
+      "Website Development"
+    ],
+    "link": "https://wrtourandtravel.com/",
+    "cover": "/images/work/wr-tour-travel/cover.webp",
+    "gallery": [
+      "/images/work/wr-tour-travel/01.webp",
+      "/images/work/wr-tour-travel/02.webp",
+      "/images/work/wr-tour-travel/03.webp",
+      "/images/work/wr-tour-travel/04.webp",
+      "/images/work/wr-tour-travel/05.webp"
+    ],
+    "overview": [
+      "WR Tour & Travel is a local travel service based in Bali offering various tour packages and accommodations. The goal of this project was to redesign their website to strengthen their digital presence, improve user experience, and increase online inquiries. The new design highlights destination packages, customer convenience, and trust through a clean and modern interface, making it easier for users to discover and book their ideal trip."
+    ],
+    "challenge": "Creating a modern, user-friendly website that helps users easily explore and book travel packages while enhancing the brand's digital credibility.",
+    "services": [
+      "Website Development"
+    ],
+    "industries": [
+      "Trave Accomodation"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Website Development"
+    ],
+    "relatedServices": [
+      "web-development"
+    ],
+    "thumb": "/images/work/wr-tour-travel/cover-sm.webp"
+  },
+  {
+    "slug": "rayfish-fast-cruise",
+    "title": "RayFish Fast Cruise",
+    "summary": "We help Rayfish Fast Cruise service grow their accommodation service using digital appearance",
+    "categories": [
+      "Website Development"
+    ],
+    "link": "https://rayfishfastboatbali.com/",
+    "cover": "/images/work/rayfish-fast-cruise/cover.webp",
+    "gallery": [
+      "/images/work/rayfish-fast-cruise/01.webp",
+      "/images/work/rayfish-fast-cruise/02.webp",
+      "/images/work/rayfish-fast-cruise/03.webp",
+      "/images/work/rayfish-fast-cruise/04.webp",
+      "/images/work/rayfish-fast-cruise/05.webp"
+    ],
+    "overview": [
+      "Rayfish Fast Cruise is a sea transportation service connecting Bali to popular destinations like Nusa Penida and Nusa Lembongan. This project focused on elevating their digital presence through a modern, clean website that communicates professionalism and trust while making it easier for users to book tickets online. The site highlights key travel information, boat schedules, and destination insights to help users make informed decisions quickly."
+    ],
+    "challenge": "Designing a trustworthy and easy-to-navigate booking website that clearly communicates route details, boat schedules, and builds user confidence to book fast boat tickets online.",
+    "services": [
+      "Website Development"
+    ],
+    "industries": [
+      "Travel & Accomodation"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Website Development"
+    ],
+    "relatedServices": [
+      "web-development"
+    ],
+    "thumb": "/images/work/rayfish-fast-cruise/cover-sm.webp"
+  },
+  {
+    "slug": "electro-auditor",
+    "title": "Electro Auditor",
+    "summary": "Revolution in electricity monitoring with Electro Auditor — where precision meets simplicity in the world of electrical power.",
+    "categories": [
+      "Website Development",
+      "System Development"
+    ],
+    "link": null,
+    "cover": "/images/work/electro-auditor/cover.webp",
+    "gallery": [
+      "/images/work/electro-auditor/01.webp",
+      "/images/work/electro-auditor/02.webp",
+      "/images/work/electro-auditor/03.webp",
+      "/images/work/electro-auditor/04.webp",
+      "/images/work/electro-auditor/05.webp"
+    ],
+    "overview": [
+      "Introducing Electro Auditor, your trusted companion in ensuring the precision and reliability of electro meters in the realm of electrical power management. Designed with meticulous attention to detail, Electro Auditor is a cutting-edge web app that specializes in the validation of electro meters, providing a seamless solution for businesses and individuals connected to the national power grid (PLN)."
+    ],
+    "challenge": "Design seamless web admin page for meter validation internal in PLN",
+    "services": [
+      "Web Design",
+      "Web Development"
+    ],
+    "industries": [
+      "Corporate",
+      "Electricity"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Web Admin Development"
+    ],
+    "relatedServices": [
+      "web-development",
+      "custom-software-development"
+    ],
+    "thumb": "/images/work/electro-auditor/cover-sm.webp"
+  },
+  {
+    "slug": "kios-go",
+    "title": "Kios GO",
+    "summary": "Buy and sell digital products fast and safely.",
+    "categories": [
+      "Mobile App Development",
+      "UI / UX Design"
+    ],
+    "link": null,
+    "cover": "/images/work/kios-go/cover.webp",
+    "gallery": [
+      "/images/work/kios-go/01.webp",
+      "/images/work/kios-go/02.webp",
+      "/images/work/kios-go/03.webp",
+      "/images/work/kios-go/04.webp",
+      "/images/work/kios-go/05.webp",
+      "/images/work/kios-go/06.webp",
+      "/images/work/kios-go/07.webp"
+    ],
+    "overview": [
+      "Whether you're looking to top up your mobile credit, purchase data packages for internet access, or even buy entertainment subscriptions, Kios Go offers a diverse catalog of options from various providers. The app ensures a seamless experience, allowing users to effortlessly select their desired product, choose the preferred payment method, and receive instant digital delivery."
+    ],
+    "challenge": "How might design friendly user interface for people who use KIOS Go as daily work tools",
+    "services": [
+      "Mobile UI Design",
+      "Mobile Development"
+    ],
+    "industries": [
+      "Digital Product",
+      "Finance"
+    ],
+    "whatWeDid": [
+      "UI UX Design",
+      "Mobile Development",
+      "Web Admin Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "mobile-app-development"
+    ],
+    "thumb": "/images/work/kios-go/cover-sm.webp"
+  },
+  {
+    "slug": "lovree-invitation",
+    "title": "Lovree Invitation",
+    "summary": "Web App online event invitation based in Bali, Indonesia",
+    "categories": [
+      "Website Development",
+      "UI / UX Design"
+    ],
+    "link": "https://lovree.com/",
+    "cover": "/images/work/lovree-invitation/cover.webp",
+    "gallery": [
+      "/images/work/lovree-invitation/01.webp",
+      "/images/work/lovree-invitation/02.webp",
+      "/images/work/lovree-invitation/03.webp",
+      "/images/work/lovree-invitation/04.webp",
+      "/images/work/lovree-invitation/05.webp"
+    ],
+    "overview": [
+      "Lovree Invitation is not just a web app; it's your digital companion in crafting the most enchanting, personalized, and hassle-free wedding invitations. Say goodbye to traditional paper invites and embrace the convenience of Lovree Invitation, where elegance meets innovation."
+    ],
+    "challenge": "Design simple and minimalist online invitation for event and balinese wedding.",
+    "services": [
+      "Web Development",
+      "Invitation Design"
+    ],
+    "industries": [
+      "Wedding Invitation"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Web Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/lovree-invitation/cover-sm.webp"
+  },
+  {
+    "slug": "saturday-beach-club",
+    "title": "Saturday Beach Club",
+    "summary": "Escape to Saturday Beach Club on Kelan Beach, Bali, where Saturdays are synonymous with seaside serenity.",
+    "categories": [
+      "Web Design"
+    ],
+    "link": null,
+    "cover": "/images/work/saturday-beach-club/cover.webp",
+    "gallery": [
+      "/images/work/saturday-beach-club/01.webp",
+      "/images/work/saturday-beach-club/02.webp",
+      "/images/work/saturday-beach-club/03.webp",
+      "/images/work/saturday-beach-club/04.webp",
+      "/images/work/saturday-beach-club/05.webp"
+    ],
+    "overview": [
+      "Discover the epitome of weekend bliss at Saturday Beach Club, a chic haven on the shores of Kelan Beach, Badung, Bali. Immerse yourself in the laid-back elegance of our beachfront paradise, where every Saturday is a celebration of sun, sea, and relaxation. Lounge in style, savor delectable cuisine, and let the rhythm of the waves set the perfect backdrop for your weekend escape. Saturday Beach Club – your passport to coastal indulgence in the heart of Bali."
+    ],
+    "challenge": "Design modern website for beach club called Saturday Beach Club located in Bali, Indonesia",
+    "services": [
+      "Web Design"
+    ],
+    "industries": [
+      "Beach Club",
+      "Hospitality"
+    ],
+    "whatWeDid": [
+      "Web Design"
+    ],
+    "relatedServices": [
+      "ui-ux-design"
+    ],
+    "thumb": "/images/work/saturday-beach-club/cover-sm.webp"
+  },
+  {
+    "slug": "kelan-beach",
+    "title": "Kelan Beach",
+    "summary": "Open comunnity to support locals at Kelan Beach",
+    "categories": [
+      "Website Development",
+      "UI / UX Design"
+    ],
+    "link": "https://kelanbeach.com/",
+    "cover": "/images/work/kelan-beach/cover.webp",
+    "gallery": [
+      "/images/work/kelan-beach/01.webp",
+      "/images/work/kelan-beach/02.webp",
+      "/images/work/kelan-beach/03.webp",
+      "/images/work/kelan-beach/04.webp",
+      "/images/work/kelan-beach/05.webp",
+      "/images/work/kelan-beach/06.webp",
+      "/images/work/kelan-beach/07.webp"
+    ],
+    "overview": [
+      "Kelan Beach is nestled in the sweeping Jimbaran Bay poised between the entrance to the stunning Airport Ngurah Rai and the Bali Sea. It is a gateway to the treasures that Kelan beach has to offer. crystal blue waters, spectacular local culinary, beautiful sunset, and stunning beaches all lie within easy access."
+    ],
+    "challenge": "How might we redesign & redefining kelan beach website based their new branding",
+    "services": [
+      "Web Design",
+      "Web Development"
+    ],
+    "industries": [
+      "Community",
+      "Hospitality"
+    ],
+    "whatWeDid": [
+      "Interface Design",
+      "Front End Development",
+      "Web Admin Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/kelan-beach/cover-sm.webp"
+  },
+  {
+    "slug": "nami-bali",
+    "title": "Nami Bali",
+    "summary": "Company profile for Property Management located in Kuta, Bali",
+    "categories": [
+      "Web Design",
+      "Website Development"
+    ],
+    "link": null,
+    "cover": "/images/work/nami-bali/cover.webp",
+    "gallery": [
+      "/images/work/nami-bali/01.webp",
+      "/images/work/nami-bali/02.webp",
+      "/images/work/nami-bali/03.webp",
+      "/images/work/nami-bali/04.webp",
+      "/images/work/nami-bali/05.webp",
+      "/images/work/nami-bali/06.webp",
+      "/images/work/nami-bali/07.webp"
+    ],
+    "overview": [
+      "Nami Bali is property management business which renowned for our personalized approach and unrivaled customer service. We take the time to listen to your needs, tailor our services to meet your specific requirements, and communicate with transparency and integrity throughout the entire process. We believe in building long-lasting relationships based on trust and mutual success."
+    ],
+    "challenge": "How might we redesign & redefining nami bali based on their new vision and service",
+    "services": [
+      "Web Design",
+      "Web Development"
+    ],
+    "industries": [
+      "Property Management",
+      "Hospitality"
+    ],
+    "whatWeDid": [
+      "Web / UI UX Design",
+      "Front End Development",
+      "Web Admin Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/nami-bali/cover-sm.webp"
+  },
+  {
+    "slug": "dewi-sri-house",
+    "title": "Dewi Sri House",
+    "summary": "Villa management landing page based in Kerobokan & Batu Belig, Bali",
+    "categories": [
+      "Website Development",
+      "Web Design"
+    ],
+    "link": "https://dewisrihouse.com/",
+    "cover": "/images/work/dewi-sri-house/cover.webp",
+    "gallery": [
+      "/images/work/dewi-sri-house/01.webp",
+      "/images/work/dewi-sri-house/02.webp",
+      "/images/work/dewi-sri-house/03.webp",
+      "/images/work/dewi-sri-house/04.webp",
+      "/images/work/dewi-sri-house/05.webp",
+      "/images/work/dewi-sri-house/06.webp"
+    ],
+    "overview": [
+      "With two luxurious properties that showcase the best of the island of the gods, The Dewi Sri House allows you to experience both the classic and modern side of paradise. Escape to the hills of Ubud at The Bunga Villa and reconnect with nature while exploring the vast gardens and tranquil setting of the villas. Enjoy life like the rich and famous at The Taman Sari Villa, the beachfront villa resort merely steps away from where it all happens with designer boutiques, posh spas, trendy beach clubs, and famous eateries showcasing what Bali is made of - the melting pot of world cultures."
+    ],
+    "challenge": "Design a good hospitality website to inform customer the feature and room of Dewi Sri House Villas",
+    "services": [
+      "Web Design",
+      "Web Development"
+    ],
+    "industries": [
+      "Hospitality",
+      "Travel"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Front End Development",
+      "Web Admin Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/dewi-sri-house/cover-sm.webp"
+  },
+  {
+    "slug": "berawa-homestay",
+    "title": "Berawa Homestay",
+    "summary": "Landing page for Berawa Homestay - A Sweet Escape in Canggu, Bali",
+    "categories": [
+      "Website Development",
+      "UI / UX Design"
+    ],
+    "link": "https://berawahomestay.com/",
+    "cover": "/images/work/berawa-homestay/cover.webp",
+    "gallery": [
+      "/images/work/berawa-homestay/01.webp",
+      "/images/work/berawa-homestay/02.webp",
+      "/images/work/berawa-homestay/03.webp",
+      "/images/work/berawa-homestay/04.webp",
+      "/images/work/berawa-homestay/05.webp"
+    ],
+    "overview": [
+      "Accommodation at Berawa Homestay is thoughtfully designed to create a serene and homely ambiance. We offer a variety of well-appointed rooms that cater to solo travelers, couples, and families alike. Each room is tastefully decorated with traditional Balinese touches, ensuring a true cultural experience throughout your stay."
+    ],
+    "challenge": "How might we design beautiful and informative landing page based on client brief",
+    "services": [
+      "Web Development",
+      "Web Design"
+    ],
+    "industries": [
+      "Hospitality",
+      "Homestay"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Front End Development",
+      "Web Admin Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/berawa-homestay/cover-sm.webp"
+  },
+  {
+    "slug": "moonroco",
+    "title": "Moonroco",
+    "summary": "Portfolio for best wedding photographer based in Bali, Indonesia",
+    "categories": [
+      "Website Development",
+      "UI / UX Design"
+    ],
+    "link": "https://moonroco.com/",
+    "cover": "/images/work/moonroco/cover.webp",
+    "gallery": [
+      "/images/work/moonroco/01.webp",
+      "/images/work/moonroco/02.webp",
+      "/images/work/moonroco/03.webp",
+      "/images/work/moonroco/04.webp",
+      "/images/work/moonroco/05.webp",
+      "/images/work/moonroco/06.webp"
+    ],
+    "overview": [
+      "Moonroco is professional photographer and Videographer agency based in Bali. With a keen eye for detail and a passion for capturing memories. A free-range, artisan, cruelty-free team, full of geeky, quirky, lovely, funny people. We don't want caged hens working in a battery farm because we know that people do their best work when they are free to fully deploy their talent."
+    ],
+    "challenge": "How might we design simple and intuitive design for photography portfolio website",
+    "services": [
+      "Web Design",
+      "Web Development"
+    ],
+    "industries": [
+      "Photography",
+      "Agency"
+    ],
+    "whatWeDid": [
+      "Web Design",
+      "Front End Development",
+      "Web Admin Development"
+    ],
+    "relatedServices": [
+      "ui-ux-design",
+      "web-development"
+    ],
+    "thumb": "/images/work/moonroco/cover-sm.webp"
+  }
+]

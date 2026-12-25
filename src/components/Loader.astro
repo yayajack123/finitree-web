@@ -1,0 +1,63 @@
+<!-- Intro loader (homepage, first load per session): petals assemble, wordmark rises, then the lockup glides
+     into the navbar logo while the curtain dissolves. Lockup uses the navbar's proportions
+     (icon 1.27em tall, gap .36em) so the hand-off is seamless. Skipped for reduced motion. -->
+<div id="loader" aria-hidden="true" class="fixed inset-0 z-[100] bg-paper">
+  <div data-lockup class="absolute top-1/2 left-6 flex -translate-y-1/2 items-center gap-[0.36em] text-[48px] leading-none font-medium tracking-tight text-ink md:left-12 md:text-[80px]">
+    <svg viewBox="0 0 69 104" class="h-[1.27em] w-auto overflow-visible">
+      <path data-petal d="M0 34.3937H34.7041V69.1968C34.7041 88.4181 19.1666 104 0 104V34.3937Z" fill="#176C90" />
+      <path data-petal d="M0 34.3937H34.2959C53.4624 34.3937 69 49.9756 69 69.1968H34.7041C15.5376 69.1968 0 53.6149 0 34.3937Z" fill="#4297BB" />
+      <path data-petal d="M0 34.3937C0 15.3986 15.3548 0 34.2959 0H69C69 18.9951 53.6452 34.3937 34.7041 34.3937H0Z" fill="#1C82AD" />
+    </svg>
+    <span class="overflow-hidden py-[0.1em]"><span data-word class="block">Finitree.</span></span>
+  </div>
+</div>
+
+<script is:inline>
+  // Play once per visit (browser session); skip on reloads/back-navigation and for reduced motion.
+  if (sessionStorage.getItem("intro-seen") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("loader").remove();
+  else sessionStorage.setItem("intro-seen", "1");
+</script>
+
+<script>
+  import { gsap } from "gsap";
+
+  const el = document.getElementById("loader");
+  if (el) {
+    const lockup = el.querySelector<HTMLElement>("[data-lockup]")!;
+    const navLogo = document.querySelector<HTMLElement>("header nav > a");
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+
+    const tl = gsap.timeline({
+      delay: 0.1,
+      defaults: { ease: "power3.out" },
+      onComplete: () => {
+        el.remove();
+        root.style.overflow = "";
+      },
+    });
+    tl.from("[data-petal]", { scale: 0, autoAlpha: 0, svgOrigin: "0 34", duration: 0.8, ease: "back.out(1.4)", stagger: 0.1 })
+      .from("[data-word]", { yPercent: 110, duration: 0.9 }, "-=0.45")
+      .addLabel("fly", "+=0.3")
+      .call(() => document.dispatchEvent(new Event("loader:reveal")), [], "fly+=0.4");
+
+    if (navLogo) {
+      // FLIP: glide/scale the lockup onto the navbar logo, matching its color, then hand off.
+      // Measure the icons, not the wrappers: their boxes differ, the icon is the true reference.
+      const a = lockup.querySelector("svg")!.getBoundingClientRect();
+      const b = (navLogo.querySelector("img") ?? navLogo).getBoundingClientRect();
+      const glide = { duration: 1.2, ease: "expo.inOut" };
+      tl.set(navLogo, { autoAlpha: 0 }, "fly")
+        .to(lockup, {
+          x: b.left - lockup.getBoundingClientRect().left, y: b.top + b.height / 2 - (a.top + a.height / 2),
+          scale: b.height / a.height, transformOrigin: "0% 50%",
+          color: getComputedStyle(navLogo).color, ...glide,
+        }, "fly")
+        .to(el, { backgroundColor: "rgba(0,0,0,0)", duration: 0.9, ease: "power2.inOut" }, "fly+=0.35")
+        .set(navLogo, { autoAlpha: 1 })
+        .set(lockup, { autoAlpha: 0 });
+    } else {
+      tl.to(el, { autoAlpha: 0, duration: 0.6 }, "fly");
+    }
+  }
+</script>

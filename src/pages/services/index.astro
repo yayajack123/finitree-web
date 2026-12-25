@@ -1,0 +1,89 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav";
+import PageHero from "@/components/PageHero.astro";
+import Footer from "@/components/Footer.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import ServiceAccordion from "@/components/ServiceAccordion";
+import { Sparkle, Globe, DeviceMobile, TreeStructure, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { contact, ui } from "@/lib/site";
+import services from "@/data/services.json";
+import { cn } from "@/lib/utils";
+
+const icons: Record<string, typeof Sparkle> = {
+  "ui-ux-design": Sparkle,
+  "web-development": Globe,
+  "mobile-app-development": DeviceMobile,
+  "custom-software-development": TreeStructure,
+};
+
+const steps = [
+  { title: "Audit", body: "Start with evidence, not assumptions." },
+  { title: "Plan", body: "Clear scope, transparent cost, measurable timeline." },
+  { title: "Build", body: "Designed and developed with minimal disruption." },
+  { title: "Support", body: "We hand over, document, and stay with you after launch." },
+];
+---
+
+<Layout title="Design & Development Services in Bali | Finitree" description="Explore UI/UX design, website and mobile app development, and custom software development from Finitree's studio in Bali.">
+  <Nav client:load light />
+  <main class="bg-paper text-ink">
+    <PageHero
+      eyebrow="Services"
+      title="The interface, the build, or both."
+      intro="Our Bali team designs and develops websites, apps, and custom software."
+    />
+
+    <!-- Service rows -->
+    <section id="services-list" class={cn(ui.container, "pb-24 md:pb-32")}>
+      <ol>
+        {services.map((s, i) => {
+          const Icon = icons[s.slug];
+          return (
+            <li data-fade id={s.slug} class="grid gap-10 border-b border-ash py-14 last:border-b-0 md:grid-cols-[1fr_2fr] md:gap-12 md:py-20">
+              <div class="md:sticky md:top-28 md:self-start">
+                <div class="flex items-center gap-3 text-graphite">
+                  <Icon size={24} weight="light" aria-hidden="true" />
+                  <span class="text-[14px]">0{i + 1}</span>
+                </div>
+                <h2 class="mt-6 text-[30px] leading-[1.2] font-medium md:text-problem">{s.name}</h2>
+                <p class="mt-4 text-[18px] leading-[1.45] font-medium">{s.tagline}</p>
+                <p class="mt-4 text-[16px] leading-6 font-medium text-graphite">{s.help}</p>
+              </div>
+              <div>
+                <ServiceAccordion client:visible items={s.items} />
+                <a href={`/services/${s.slug}`} class="mt-8 inline-flex items-center gap-2 text-[16px] font-medium underline underline-offset-4 hover:text-graphite">
+                  Explore {s.name.toLowerCase()} <ArrowRight aria-hidden="true" />
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+
+    <!-- Process -->
+    <section class="border-t border-ash">
+      <div class={cn(ui.container, "grid gap-12 py-24 md:grid-cols-[1fr_2fr] md:py-32")}>
+        <div>
+          <p class={ui.label}>Process</p>
+          <h2 class="mt-4 text-[30px] leading-[1.2] font-medium">How we work</h2>
+        </div>
+        <ol data-steps class="max-w-[860px]">
+          {steps.map((s, i) => (
+            <li class="flex gap-6 border-b border-ash py-8 first:pt-0">
+              <span class="grid size-14 shrink-0 place-items-center rounded-full bg-ink text-[18px] text-white">{i + 1}</span>
+              <div>
+                <h3 class="text-[30px] leading-[1.2] font-medium">{s.title}</h3>
+                <p class="mt-2 text-[20px] leading-[1.4] font-medium text-graphite">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,106 @@
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { SplitText } from "gsap/SplitText";
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Site-wide motion, same vocabulary as the homepage. Elements opt in via data-* hooks:
+  //   data-split  headline lines rise through a mask     data-in     fade-up (hero bits, in order)
+  //   data-stagger children fade-up in sequence          data-card   clip-path wipe (WorkCard)
+  //   data-steps  numbered list: number pops, text rises  data-count  number counts up
+  //   data-fade   block fade-up                           every main h2 (+ label above) fades up
+  // Only transform, opacity and clip-path animate; reduced-motion users get none.
+
+  // Refresh used to restore a mid-page scroll, then split text shifted layout and left the
+  // page a few px down. Always start at the top.
+  ScrollTrigger.clearScrollMemory("manual");
+  window.scrollTo(0, 0);
+
+  const q = (s: string) => gsap.utils.toArray<HTMLElement>(s);
+  const ease = "power3.out";
+  const inView = (el: Element) => ({ trigger: el, start: "top 88%", once: true });
+  const fadeUp = (targets: gsap.TweenTarget, el: Element, extra: gsap.TweenVars = {}) =>
+    gsap.from(targets, { y: 24, autoAlpha: 0, duration: 0.8, ease, scrollTrigger: inView(el), ...extra });
+
+  gsap.matchMedia().add(
+    { motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 768px)" },
+    (ctx) => {
+      const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
+      if (!motion) return;
+
+      q("[data-split]").forEach((el) => {
+        const { lines, masks } = SplitText.create(el, { type: "lines", mask: "lines" });
+        gsap.set(masks, { paddingBottom: "0.15em", marginBottom: "-0.15em" }); // keep descenders
+        gsap.from(lines, { yPercent: 100, duration: 1, ease, stagger: 0.1, scrollTrigger: inView(el) });
+      });
+
+      // Hero bits follow the headline; grouped per section so each hero runs in order.
+      const groups = new Map<Element, HTMLElement[]>();
+      q("[data-in]").forEach((el) => {
+        const key = el.closest("section") ?? document.body;
+        groups.set(key, [...(groups.get(key) ?? []), el]);
+      });
+      groups.forEach((els, key) => fadeUp(els, key, { stagger: 0.12, delay: 0.35 }));
+
+      q("main h2:not([data-split])").forEach((h) => {
+        const prev = h.previousElementSibling;
+        fadeUp(prev?.tagName === "P" ? [prev, h] : h, h, { stagger: 0.08 });
+      });
+
+      q("[data-fade]").forEach((el) => fadeUp(el, el));
+
+      q("[data-stagger]").forEach((list) => {
+        fadeUp(list.children, list, { y: 32, stagger: 0.08 });
+        const icons = list.querySelectorAll(":scope > * > svg");
+        if (icons.length) gsap.from(icons, { scale: 0.8, duration: 0.8, ease, stagger: 0.08, scrollTrigger: inView(list) });
+      });
+
+      q("[data-card]").forEach((card) => {
+        const media = card.firstElementChild as HTMLElement;
+        gsap.from(media, { clipPath: "inset(100% 0% 0% 0% round 17.6px)", duration: 1.2, ease: "power4.out", scrollTrigger: inView(card) });
+        fadeUp(card.querySelectorAll(":scope > h3, :scope > p"), card, { y: 16, stagger: 0.06, delay: 0.3 });
+        // Real photos get a subtle zoomed drift; the placeholder icon drifts further.
+        const art = media.querySelector("img") ?? media.querySelector("svg");
+        if (desktop && art) {
+          const photo = art.tagName === "IMG";
+          gsap.fromTo(art, { yPercent: photo ? -5 : -30, scale: photo ? 1.12 : 1 }, {
+            yPercent: photo ? 5 : 30, ease: "none",
+            scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
+          });
+        }
+      });
+
+      // Photo drifts inside its frame while the frame scrolls past; travel = image overflow (image taller than frame).
+      q("[data-parallax]").forEach((frame) => {
+        const img = frame.firstElementChild as HTMLElement;
+        gsap.fromTo(img, { yPercent: () => -(1 - frame.offsetHeight / img.offsetHeight) * 100 }, {
+          yPercent: 0, ease: "none",
+          scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+        });
+      });
+
+      q("[data-steps] > li").forEach((li) => {
+        const tl = gsap.timeline({ scrollTrigger: inView(li) });
+        tl.from(li.firstElementChild, { scale: 0, duration: 0.6, ease: "back.out(1.6)" })
+          .from(li.lastElementChild!.children, { y: 20, autoAlpha: 0, duration: 0.7, ease, stagger: 0.08 }, "-=0.3");
+      });
+
+      q("[data-count]").forEach((el) => {
+        const box = el.parentElement!;
+        fadeUp(box, box);
+        const m = el.textContent!.trim().match(/^(\d+)(.*)$/);
+        if (!m) return;
+        const n = { v: 0 };
+        gsap.to(n, {
+          v: +m[1], duration: 1.6, ease: "power2.out", scrollTrigger: inView(box),
+          onUpdate: () => (el.textContent = Math.round(n.v) + m[2]),
+        });
+      });
+    },
+  );
+
+  // Work filter shows/hides cards: recompute trigger positions afterwards.
+  document.addEventListener("click", (e) => {
+    if ((e.target as Element).closest?.("[data-filter]")) requestAnimationFrame(() => ScrollTrigger.refresh());
+  });
+</script>

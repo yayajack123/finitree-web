@@ -1,0 +1,191 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav";
+import Testimonials from "@/components/Testimonials";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  ArrowRight, MagnifyingGlass, HardDrives, TreeStructure, Globe,
+  DeviceMobile, Sparkle, Image as ImageIcon, WhatsappLogo, EnvelopeSimple, MapPin, InstagramLogo,
+} from "@phosphor-icons/react/dist/ssr";
+import { cn } from "@/lib/utils";
+import { contact, clients, ui } from "@/lib/site";
+import allWork from "@/data/work.json";
+import Footer from "@/components/Footer.astro";
+import HomeMotion from "@/components/HomeMotion.astro";
+import WorkCard from "@/components/WorkCard.astro";
+import CtaBand from "@/components/CtaBand.astro";
+
+const { brand, outlineDark, label } = ui;
+
+const services = [
+  { icon: MagnifyingGlass, title: "IT Consulting & Assessment", body: "Full audits of servers, networks, access rights, capacity and backups, ending in a costed upgrade roadmap." },
+  { icon: HardDrives, title: "Server, Network & Hardware", body: "Multi-site network design, on-premise and cloud servers, network security and hardware procurement." },
+  { icon: TreeStructure, title: "Custom System Development", body: "Internal software shaped to your workflow: ERP, procurement, inventory, finance, billing and reporting." },
+  { icon: Globe, title: "Web & Portal Development", body: "Corporate websites and service portals that are fast, responsive, secure and built for search." },
+  { icon: DeviceMobile, title: "Mobile App Development", body: "Android and iOS apps, native or cross-platform, for field teams, daily operations and customers." },
+  { icon: Sparkle, title: "UI/UX Design & AI Automation", body: "Research-led interfaces plus AI-driven automation that gives your team hours back each week." },
+];
+
+const work = ["kdm-kkm-indonesia-power", "kenak-medika-hospital", "shyne-clinic", "desa-ngis-digital-village"].map((s) => allWork.find((w) => w.slug === s)!);
+
+const steps = [
+  { title: "Audit", body: "Start with evidence, not assumptions." },
+  { title: "Plan", body: "Clear scope, transparent cost, measurable timeline." },
+  { title: "Build", body: "Configured and developed with minimal disruption." },
+  { title: "Support", body: "We hand over, document, and stay with you after launch." },
+];
+
+const stats = [
+  { k: "100+", v: "Clients across corporate, state-owned, healthcare, hospitality and government." },
+  { k: "360°", v: "One partner for consulting, servers, networks, hardware and software." },
+  { k: "CV", v: "Registered legal entity with professional documentation for corporate projects." },
+  { k: "On-site", v: "Fast technical response across Bali, in person or through remote monitoring." },
+];
+
+---
+
+<Layout>
+  <Nav client:load />
+
+  <main id="top" class="bg-paper text-ink">
+    <!-- Immersive hero -->
+    <section id="hero">
+      <div id="hero-panel" class="hero-clip relative isolate flex min-h-[calc(92svh+24px)] flex-col justify-end overflow-hidden text-white">
+        <div class="streaks -z-10" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div data-hero-content class="mx-auto w-full max-w-[1464px] px-8 pt-32 pb-14 md:px-15 md:pb-19">
+          <p data-hero-in class="mb-6 text-[16px] leading-6 font-normal text-white/60">IT consultant & software house in Bali</p>
+          <h1 data-hero-split class="max-w-[14ch] text-[44px] leading-[1.1] font-normal tracking-[-1.5px] md:text-hero md:font-normal">
+            Technology that keeps your business running.
+          </h1>
+          <div data-hero-in class="mt-10 flex flex-wrap items-center gap-4">
+            <a href={contact.whatsapp} class={cn(brand, "w-full sm:w-auto")}>Start a project</a>
+            <a href="/work" class={cn(outlineDark, "w-full sm:w-auto")}>See our work</a>
+          </div>
+          <div data-hero-in class="mt-16 flex flex-col gap-5 border-t border-white/15 pt-8 md:flex-row md:items-center md:gap-10">
+            <p class="shrink-0 text-[16px] leading-6 font-normal text-white/60">Trusted by 100+ companies</p>
+            <div class="marquee relative min-w-0 flex-1 overflow-hidden">
+              <ul class="animate-marquee flex w-max items-center">
+                {[...clients, ...clients].map((c, i) => (
+                  <li class="px-7" aria-hidden={i >= clients.length ? "true" : undefined}>
+                    <img src={`/images/clients/${c}.png`} alt={i < clients.length ? c.replaceAll("-", " ") : ""} class="h-8 w-auto max-w-[140px] object-contain opacity-80 brightness-0 invert" loading="lazy" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial problem split -->
+    <section id="about" class="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-32">
+      <div class="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-0 md:divide-x md:divide-ash">
+        <div class="md:pr-12">
+          <p class={label}>About Finitree</p>
+          <h2 class="mt-6 text-[26px] leading-[1.18] font-medium md:text-problem">
+            Outages, slow systems and scattered data quietly cost you every day.
+          </h2>
+        </div>
+        <div class="md:pl-12">
+          <p data-reveal class="text-[36px] leading-[1.18] font-medium tracking-[-1px] md:text-display">
+            We design, audit and manage IT end to end, so every investment adds stability, security and long-term efficiency.
+          </p>
+          <p class="mt-8 max-w-[60ch] text-[16px] leading-6 font-medium text-graphite">
+            CV. Finitree Technologies Indonesia works with corporates, contractors, state-owned enterprises, healthcare providers and government agencies, from servers and networks to custom applications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="border-t border-ash">
+      <div class="mx-auto max-w-[1440px] px-6 py-24 md:px-12">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class={label}>Services</p>
+            <h2 class="mt-4 text-[30px] leading-[1.2] font-medium">One partner for your whole IT stack</h2>
+          </div>
+        </div>
+        <ul data-stagger class="mt-14 grid border-t border-l border-ash sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <li class="group border-r border-b border-ash p-8 transition-colors hover:bg-white">
+              <s.icon size={32} weight="light" />
+              <h3 class="mt-10 text-[20px] leading-8 font-medium">{s.title}</h3>
+              <p class="mt-3 text-[16px] leading-6 font-medium text-graphite">{s.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Featured work -->
+    <section id="work" class="mx-auto max-w-[1440px] px-6 pb-24 md:px-12">
+      <div class="flex flex-wrap items-end justify-between gap-6 border-t border-ash pt-24">
+        <div>
+          <p class={label}>Selected work</p>
+          <h2 class="mt-4 text-[30px] leading-[1.2] font-medium">Projects built to be used every day</h2>
+        </div>
+        <a href="/work" class={cn(buttonVariants({ variant: "outline" }), "h-12 gap-2 rounded-full border-ink/20 bg-transparent px-5 text-[18px] leading-7 font-medium hover:bg-white")}>View all projects <ArrowRight /></a>
+      </div>
+      <div class="mt-14 grid gap-x-5 gap-y-12 md:grid-cols-5">
+        {work.map((w, i) => (
+          <WorkCard slug={w.slug} title={w.title} categories={w.categories} summary={w.summary} image={`/images/work/${w.slug}/home-thumbnail.webp`} class={i === 0 || i === 3 ? "md:col-span-3" : "md:col-span-2"} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Process: simple numbered list -->
+    <section id="process" class="border-t border-ash">
+      <div class="mx-auto grid max-w-[1440px] gap-12 px-6 py-24 md:grid-cols-[1fr_2fr] md:px-12 md:py-32">
+        <div>
+          <p class={label}>Process</p>
+          <h2 class="mt-4 text-[30px] leading-[1.2] font-medium">How we work</h2>
+        </div>
+        <div class="max-w-[860px]">
+          <ol data-steps>
+            {steps.map((s, i) => (
+              <li class="flex gap-6 border-b border-ash py-8 first:pt-0">
+                <span class="grid size-14 shrink-0 place-items-center rounded-full bg-ink text-[18px] text-white">{i + 1}</span>
+                <div>
+                  <h3 class="text-[30px] leading-[1.2] font-medium">{s.title}</h3>
+                  <p class="mt-2 text-[20px] leading-[1.4] font-medium text-graphite">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="mt-12 flex flex-wrap gap-3">
+            <a href={contact.whatsapp} class={cn(brand, "w-full sm:w-auto")}>Book a consultation</a>
+            <a href={`mailto:${contact.email}`} class={cn(buttonVariants({ variant: "outline" }), "h-14 w-full sm:w-auto rounded-full border-ink/20 bg-transparent px-6 text-[20px] leading-7 font-medium hover:bg-white")}>Email us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Finitree -->
+    <section class="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-32">
+      <p class={label}>Why Finitree</p>
+      <dl class="mt-10 grid gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-ash">
+        {stats.map((s, i) => (
+          <div class={cn("lg:px-8", i === 0 && "lg:pl-0")}>
+            <dt data-count class="text-[56px] leading-[1.18] font-normal tracking-[-1.4px]">{s.k}</dt>
+            <dd class="mt-4 text-[16px] leading-6 font-medium text-graphite">{s.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="px-2 md:px-3">
+      <p class={cn(label, "mx-auto max-w-[1440px] px-4 md:px-9")}>What clients say</p>
+      <div class="mt-8"><Testimonials client:visible /></div>
+    </section>
+
+    <CtaBand />
+  </main>
+
+  <Footer />
+  <HomeMotion />
+</Layout>
+

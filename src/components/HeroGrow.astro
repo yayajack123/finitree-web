@@ -1,0 +1,17 @@
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero panel grows from inset rounded card to full-bleed as scrolling starts.
+  // clip-path animates on the compositor (no layout reflow), so the grow stays smooth.
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    if (!document.getElementById("hero-panel")) return;
+    gsap.to("#hero-panel", {
+      "--inset": "0px",
+      "--round": "0px",
+      ease: "power1.out",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "+=600", scrub: 1.2 },
+    });
+  });
+</script>

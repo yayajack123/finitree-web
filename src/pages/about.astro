@@ -1,0 +1,126 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav";
+import PageHero from "@/components/PageHero.astro";
+import Footer from "@/components/Footer.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import { Image as ImageIcon, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ui } from "@/lib/site";
+import services from "@/data/services.json";
+import work from "@/data/work.json";
+import { cn } from "@/lib/utils";
+
+// ponytail: industry grouping guessed from client names; confirm with Finitree.
+const clientGroups = [
+  { name: "Hospitality & travel", logos: ["dewi-sri-house", "kanaya", "kelan-beach", "nami-bali", "moonroco", "wr-tour-and-travel", "rayfish"] },
+  { name: "Healthcare & beauty", logos: ["kenak-medika", "shyne-beauty-clinic"] },
+  { name: "Retail & food", logos: ["dhioshopi", "kios-go", "swaha-coffee", "lovree-invitation"] },
+  { name: "Enterprise & energy", logos: ["pln-indonesia-power", "inap"] },
+];
+
+const stats = [
+  { label: "Clients", k: "100+" },
+  { label: "Published projects", k: String(work.length) },
+  { label: "Disciplines", k: "4" },
+];
+// Photo marquee: team photos, width follows each photo's orientation; list rendered twice for a seamless loop.
+const photos = [
+  { src: "snorkel", alt: "The Finitree team snorkeling off the coast of Bali", cls: "w-[420px] md:w-[580px]" },
+  { src: "temple-gate", alt: "The team in Balinese temple attire at a temple gate", cls: "w-[240px] md:w-[330px]" },
+  { src: "team", alt: "The Finitree team at their office in Kerobokan, Bali", cls: "w-[420px] md:w-[580px]" },
+  { src: "team-dinner", alt: "The team at a seafood dinner by the beach", cls: "w-[240px] md:w-[330px]" },
+  { src: "beach", alt: "The team on the beach in life jackets", cls: "w-[215px] md:w-[295px]" },
+];
+---
+
+<Layout title="About Our Bali Studio | Finitree" description="Meet the Finitree team in Kerobokan, Bali. Our designers and developers work together to build websites, mobile apps, and custom software.">
+  <Nav client:load light />
+  <main class="bg-paper text-ink">
+    <PageHero eyebrow="About us" title="We build technology that keeps business running." />
+
+    <!-- Intro: label + two columns -->
+    <section data-stagger class={cn(ui.container, "grid gap-6 pt-16 pb-20 md:grid-cols-3 md:gap-10 md:pt-24 md:pb-28")}>
+      <p class={ui.label}>We are</p>
+      <p class="text-[18px] leading-[1.5]">
+        Finitree is an IT consultant and software house in Kerobokan, Bali. We started with UI and UX design and grew into one team for design, engineering and project management.
+      </p>
+      <p class="text-[18px] leading-[1.5]">
+        We form small teams around each project: designers, developers and a project lead. Design and development stay in the same conversation, from the first decision through launch and long after.
+      </p>
+    </section>
+
+    <!-- Photo marquee -->
+    <section data-fade class="marquee no-pause overflow-hidden" aria-label="Team photos">
+      <div class="animate-marquee flex w-max gap-4 pr-4 md:gap-6 md:pr-6">
+        {[...photos, ...photos].map((p, i) => (
+          <figure class={cn("h-[320px] shrink-0 overflow-hidden rounded-[17.6px] bg-ash md:h-[440px]", p.cls)} aria-hidden={i >= photos.length}>
+            <img src={`/images/about/${p.src}.webp`} alt={i < photos.length ? p.alt : ""} class="h-full w-full object-cover" loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- Giant stats -->
+    <section class={cn(ui.container, "grid gap-12 py-24 md:grid-cols-3 md:py-36")}>
+      {stats.map((s) => (
+        <div>
+          <p class="text-[14px] leading-5 text-graphite">{s.label}</p>
+          <p data-count class="mt-2 text-[96px] leading-[0.9] font-normal tracking-[-4px] md:text-[120px] md:tracking-[-5px] xl:text-[160px] xl:tracking-[-7px]">{s.k}</p>
+        </div>
+      ))}
+    </section>
+
+    <!-- Disciplines: label left, big heading + grid right -->
+    <section class={cn(ui.container, "grid gap-10 border-t border-ash py-24 md:grid-cols-4 md:gap-10 md:py-32")}>
+      <p class={ui.label}>What we do</p>
+      <div class="md:col-span-3 md:col-start-2">
+        <h2 class="max-w-[14ch] text-[40px] leading-[1] font-normal tracking-[-1.5px] md:text-[80px] md:tracking-[-3.5px]">Four disciplines, one team</h2>
+        <ul data-stagger class="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+          {services.map((s, i) => (
+            <li>
+              <a href={`/services/${s.slug}`} class="group block">
+                <span class="text-[14px] text-graphite">0{i + 1}</span>
+                <h3 class="mt-3 flex items-center gap-2 text-[20px] leading-7 font-medium">
+                  {s.name} <ArrowRight size={18} class="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </h3>
+                <p class="mt-2 text-[15px] leading-[1.5] text-graphite">{s.tagline}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Clients: grouped by industry, label column + 3-up logo cells -->
+    <section class={cn(ui.container, "border-t border-ash py-24 md:py-32")}>
+      <p class={ui.label}>Clients</p>
+      <h2 class="mt-6 max-w-[18ch] text-[40px] leading-[1] font-normal tracking-[-1.5px] md:text-[80px] md:tracking-[-3.5px]">Trusted by teams across Bali and Indonesia</h2>
+      <div class="mt-16 border-t border-ash">
+        {clientGroups.map((g) => (
+          <div class="grid border-b border-ash md:grid-cols-4">
+            <h3 class="pt-8 pb-4 text-[22px] leading-7 font-medium md:py-10 md:pr-6 md:text-[24px]">{g.name}</h3>
+            <ul data-stagger class="grid grid-cols-2 md:col-span-3 md:grid-cols-3">
+              {g.logos.map((c) => (
+                <li class="grid h-28 place-items-center border-ash px-6 not-md:even:border-l md:h-40 md:border-l [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:border-t-0 md:[&:nth-child(n+4)]:border-t">
+                  <img src={`/images/clients/${c}.png`} alt={c.replaceAll("-", " ")} class="max-h-10 w-auto max-w-[140px] object-contain brightness-0" loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Born in Bali: oversized place name + parallax photo -->
+    <section class={cn(ui.container, "border-t border-ash pt-24 md:pt-32")}>
+      <p data-in class="text-[18px] leading-7 font-medium md:text-[20px]">Born in</p>
+      <h2 data-split class="text-[44px] leading-[1.15] font-normal tracking-[-1.5px] md:text-[56px] md:tracking-[-2px] lg:whitespace-nowrap lg:text-[72px] lg:tracking-[-3px] xl:text-[88px] xl:tracking-[-3.5px]">Bali (island of god), Indonesia</h2>
+      <figure data-parallax class="-mx-6 mt-6 aspect-[5/3] overflow-hidden md:mx-0 md:mt-8 md:aspect-[16/9] md:rounded-[17.6px]">
+        <img src="/images/about-team.webp" alt="The Finitree team at their office in Kerobokan, Bali" class="h-[125%] w-full md:h-[160%] object-cover" loading="lazy" />
+      </figure>
+    </section>
+
+    <CtaBand />
+  </main>
+  <Footer />
+</Layout>

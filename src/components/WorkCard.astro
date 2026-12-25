@@ -1,0 +1,23 @@
+---
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Image as ImageIcon } from "@phosphor-icons/react/dist/ssr";
+import { cn } from "@/lib/utils";
+import { categoryLabel } from "@/lib/work";
+interface Props { slug: string; title: string; categories: string[]; summary?: string; class?: string; aspect?: string; clamp?: boolean; image?: string | null; }
+const { slug, title, categories, summary, class: cls, aspect = "md:aspect-[4/3]", clamp = true, image } = Astro.props;
+---
+<a data-card href={`/work/${slug}`} class={cn("group block", cls)}>
+  <Card className={cn("relative aspect-square items-center justify-center gap-0 overflow-hidden rounded-[17.6px] border-0 bg-ash py-0 shadow-none ring-0 transition-transform duration-500 group-hover:scale-[0.99]", aspect)}>
+    {image
+      ? <img src={image} alt={`${title} project cover`} loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+      : <ImageIcon size={48} weight="thin" class="text-graphite" aria-hidden="true" />}
+    <div class="absolute top-4 left-4 flex flex-col items-start gap-1.5 transition-all duration-300 pointer-fine:-translate-y-1 pointer-fine:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+      {categories.map((c) => (
+        <Badge className="h-auto rounded-full bg-white px-4 py-2 text-[14px] leading-5 font-semibold text-ink">{categoryLabel(c)}</Badge>
+      ))}
+    </div>
+  </Card>
+  <h3 class="mt-5 text-[20px] leading-8 font-medium">{title}</h3>
+  {summary && <p class={cn("mt-1 text-[16px] leading-6 font-medium text-graphite", clamp && "line-clamp-2")}>{summary}</p>}
+</a>

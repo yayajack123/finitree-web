@@ -1,0 +1,19 @@
+---
+// Light page hero for inner pages; the immersive gradient hero is homepage-only.
+interface Props { eyebrow?: string; chips?: string[]; title: string; intro?: string; }
+const { eyebrow, chips, title, intro } = Astro.props;
+---
+<section class="border-b border-ash">
+  <div class="mx-auto w-full max-w-[1440px] px-6 pt-36 pb-16 md:px-12 md:pt-44 md:pb-24">
+    <slot name="top" />
+    {eyebrow && <p data-in class="mb-6 text-[16px] leading-6 font-normal text-graphite">{eyebrow}</p>}
+    {chips && (
+      <ul data-in class="mb-6 flex flex-wrap gap-2">
+        {chips.map((c) => <li class="rounded-full border border-ink/15 px-4 py-1.5 text-[14px] leading-5 font-medium">{c}</li>)}
+      </ul>
+    )}
+    <h1 data-split class="max-w-[18ch] text-[44px] leading-[1.1] font-normal tracking-[-1.5px] md:text-hero md:font-normal">{title}</h1>
+    {intro && <p data-in class="mt-8 max-w-[56ch] text-[18px] leading-[1.5] font-normal text-graphite md:text-[20px]">{intro}</p>}
+    <div data-in><slot /></div>
+  </div>
+</section>
